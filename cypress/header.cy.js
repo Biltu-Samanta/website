@@ -19,4 +19,10 @@ describe('Header Links Validation', () => {
   it('Verifying if user hovers over Community dropdown and sees the dropdown', () => {
     header.verifyCommunityDropdown();
   });
+
+  [320, 346].forEach((width) => {
+    it(`Keeps mobile navigation close button visible and aligned at ${width}px`, () => {
+      header.verifyMobileNavCloseButton(width);
+    });
+  });
 });

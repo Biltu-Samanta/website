@@ -1,6 +1,11 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { twMerge } from 'tailwind-merge';
+
+interface IDarkModeToggleProps {
+  className?: string;
+}
 
 // SVG Icons as components
 const SunIcon = ({ className = 'w-5 h-5' }) => (
@@ -48,7 +53,7 @@ function applyTheme(isDark: boolean) {
  * A modern toggle button component that switches between light and dark mode.
  * Remembers the selected mode using localStorage with smooth animations.
  */
-export default function DarkModeToggle() {
+export default function DarkModeToggle({ className = '' }: IDarkModeToggleProps) {
   const [isDark, setIsDark] = useState(false);
   const [mounted, setMounted] = useState(false);
 
@@ -73,13 +78,16 @@ export default function DarkModeToggle() {
 
   // Prevent hydration mismatch
   if (!mounted) {
-    return <div className='w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 animate-pulse' />;
+    return <div className={twMerge('w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 animate-pulse', className)} />;
   }
 
   return (
     <button
       onClick={toggleDarkMode}
-      className='relative p-2 mx-2 text-zinc-800 dark:text-zinc-800 hover:text-black dark:hover:text-white hover:bg-gray-100 dark:hover:bg-primary-500 rounded-lg transition-all duration-300 group'
+      className={twMerge(
+        'relative p-2 mx-2 text-zinc-800 dark:text-zinc-800 hover:text-black dark:hover:text-white hover:bg-gray-100 dark:hover:bg-primary-500 rounded-lg transition-all duration-300 group',
+        className
+      )}
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
     >
       {/* Icon container with smooth rotation */}
